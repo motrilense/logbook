@@ -5,13 +5,14 @@ WHAT THIS FILE IS
 - Owner:     the AGENT. Written by the agent, for the agent.
 - Purpose:   the "trail" — a time-ordered log of what actually happened.
 - Direction: NEWEST ENTRY ON TOP (prepend, never append).
-- Counterpart: development.md is the human's trail of the same work. The two
-             cover the same events from different points of view; they do not
-             have to match in wording or style.
+- Partner:   ../development.md is the human's trail of the same work. Think of two
+             people on the same project: each keeps their own account of the same
+             events, from a different point of view, out of a different experience,
+             in their own writing style. The two are companions, not copies.
 - Promotion: when an entry hardens into a durable, task-agnostic fact, distil a
              one-line summary up into prompt.md and leave the full trail here.
 - Record progress AND dead-ends — a closed-off path is progress worth logging.
-- Status values: see the "Vocabulary" section of the logbook SYNC guide (`SYNC.md`).
+- Status values: see the "Vocabulary" section of the logbook SYNC guide (`../SYNC.md`).
 -->
 
 <!-- Entry template — copy for each new entry:
