@@ -1,6 +1,6 @@
 # logbook — sync guide
 
-> **Framework version:** `a1.0.0` (alpha)
+> **Framework version:** `1.0.0-beta.1` (in development — not released yet)
 
 `logbook` is a plain-text template framework for a human and an AI agent to keep a
 shared, session-crossing record of a piece of work, so the agent can be handed the
