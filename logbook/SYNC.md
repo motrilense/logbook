@@ -33,6 +33,7 @@ order they usually come into play across a work package:
 | `development.md`      | Human       | trail           | top-down, as it goes   |
 | `ai/prompt.md`        | Agent       | current picture | curated, kept short    |
 | `ai/diary.md`         | Agent       | trail           | newest on top          |
+| `ai/feedback.md`      | Agent→Human | meta-channel    | drops and round-ups    |
 | `post-mortem.md`      | Agent→Human | close-out       | written when work ends |
 
 The two trails (`ai/diary.md` and `development.md`) describe similar events from
@@ -51,7 +52,8 @@ themselves. They are correlated but need not match in tone or level of detail.
 ├── post-mortem.md     # AGENT→HUMAN: the close-out summary, written when work ends
 └── ai/                # the agent's own space: edit freely
     ├── prompt.md      # AGENT: the current picture — read first, every session
-    └── diary.md       # AGENT: the trail — what happened, newest on top
+    ├── diary.md       # AGENT: the trail — what happened, newest on top
+    └── feedback.md    # AGENT: notes about how we work — drops and round-ups
 ```
 
 Copy the `logbook/` directory and start filling it in.
