@@ -8,9 +8,9 @@ WHAT THIS FILE IS
            finished (or parked for good). It is the helicopter view of how the work
            went and what happened along the way.
 - When:   filled in last, as part of the "close-out" action (see the "Closing a
-          Work Package" section of SYNC.md). Do it AFTER pruning `prompt.md` and
-          `diary.md`, so the picture is clean before you summarise it.
-- Source: build it from both trails (`diary.md`, `development.md`), the map
+          Work Package" section of SYNC.md). Do it AFTER pruning `ai/prompt.md` and
+          `ai/diary.md`, so the picture is clean before you summarise it.
+- Source: build it from both trails (`ai/diary.md`, `development.md`), the map
           (`index.md`), and `resources/`. You READ the human-owned files to gather
           the story; you do NOT modify them.
 - Voice:  you do the pattern-finding and abstraction, but write in the HUMAN's tone

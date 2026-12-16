@@ -25,17 +25,17 @@ gaps). Inside it, notes split two ways at once:
 Cross those two axes and you get the full set of files. They are listed here in the
 order they usually come into play across a work package:
 
-| File / dir       | Owner       | Kind            | Written                |
-|------------------|-------------|-----------------|------------------------|
-| `SYNC.md`        | Human/Agent | the guide       | read to get in sync    |
-| `index.md`       | Human       | links (the map) | annotated links        |
-| `resources/`     | Human       | ground truth    | dropped in as needed   |
-| `development.md` | Human       | trail           | top-down, as it goes   |
-| `prompt.md`      | Agent       | current picture | curated, kept short    |
-| `diary.md`       | Agent       | trail           | newest on top          |
-| `post-mortem.md` | Agent→Human | close-out       | written when work ends |
+| File / dir            | Owner       | Kind            | Written                |
+|-----------------------|-------------|-----------------|------------------------|
+| `SYNC.md`             | Human/Agent | the guide       | read to get in sync    |
+| `index.md`            | Human       | links (the map) | annotated links        |
+| `resources/`          | Human       | ground truth    | dropped in as needed   |
+| `development.md`      | Human       | trail           | top-down, as it goes   |
+| `ai/prompt.md`        | Agent       | current picture | curated, kept short    |
+| `ai/diary.md`         | Agent       | trail           | newest on top          |
+| `post-mortem.md`      | Agent→Human | close-out       | written when work ends |
 
-The two trails (`diary.md` and `development.md`) describe similar events from
+The two trails (`ai/diary.md` and `development.md`) describe similar events from
 two points of view: the agent narrates for a future agent; the human jots for
 themselves. They are correlated but need not match in tone or level of detail.
 
@@ -48,9 +48,10 @@ themselves. They are correlated but need not match in tone or level of detail.
 ├── resources/         # SHARED: specs, notes, logs, artifacts (human-owned)
 │   └── ABOUT.md       # placeholder
 ├── development.md     # HUMAN: the trail — the human's running execution notes
-├── prompt.md          # AGENT: the current picture — read first, every session
-├── diary.md           # AGENT: the trail — what happened, newest on top
-└── post-mortem.md     # AGENT→HUMAN: the close-out summary, written when work ends
+├── post-mortem.md     # AGENT→HUMAN: the close-out summary, written when work ends
+└── ai/                # the agent's own space: edit freely
+    ├── prompt.md      # AGENT: the current picture — read first, every session
+    └── diary.md       # AGENT: the trail — what happened, newest on top
 ```
 
 Copy the `logbook/` directory and start filling it in.
@@ -60,9 +61,9 @@ Copy the `logbook/` directory and start filling it in.
 Ask two questions: **who owns it** and **how long is it true**.
 
 - A durable fact the agent needs to start cold (architecture, where things live,
-  a command that works, a recurring gotcha) → **`prompt.md`**, written by the agent.
+  a command that works, a recurring gotcha) → **`ai/prompt.md`**, written by the agent.
 - Something that just happened (a step taken, a result, a dead-end) that is worth
-  keeping track of → **`diary.md`** for the agent, **`development.md`** for the human.
+  keeping track of → **`ai/diary.md`** for the agent, **`development.md`** for the human.
 - A link to a repo, change, or document — always with one line of what/why, never a
   bare URL → **`index.md`**, maintained by the human.
 - A spec, a written brief, a diagram, a log, or an artifact → **`resources/`**,
@@ -70,7 +71,7 @@ Ask two questions: **who owns it** and **how long is it true**.
 
 Rule of thumb: if a note only makes sense inside one investigation (timestamps,
 "then I tried X"), it belongs in a trail. If it stays true after the task closes,
-it belongs in `prompt.md` (agent) or `resources/` (shared material).
+it belongs in `ai/prompt.md` (agent) or `resources/` (shared material).
 
 ## How to Start
 
@@ -98,8 +99,8 @@ Do the steps in order.
 **Agent — pick up the work:**
 
 5. **Read the guide and resources, learn the layout, and start working.** With that
-   context the agent has enough to begin filling in its own files (`prompt.md`,
-   `diary.md`). Each file's header block explains how that file is used, so the
+   context the agent has enough to begin filling in its own files (`ai/prompt.md`,
+   `ai/diary.md`). Each file's header block explains how that file is used, so the
    agent can move around the `logbook/` directory without further instruction.
 
 ## The Working Loop
@@ -128,7 +129,7 @@ human–agent handovers, each side keeping its own trail and passing the baton a
 
 - Read that last section of `development.md`, then explore the `logbook/` to build the
   picture: context knowledge plus task definition.
-- Execute the task, analyse the outcome, and update `diary.md` and/or `prompt.md`
+- Execute the task, analyse the outcome, and update `ai/diary.md` and/or `ai/prompt.md`
   accordingly.
 
 Then control returns to the human, and the loop repeats.
@@ -142,9 +143,9 @@ The human asks the agent to close it out; the agent then does two things, in ord
 **1. Prune the agent's own files.** With everything learned across the work package,
 the agent revisits its notes for a future reader that is *itself*:
 
-- `prompt.md` — leave only perdurable, task-agnostic facts about this workspace;
+- `ai/prompt.md` — leave only perdurable, task-agnostic facts about this workspace;
   strip out noise and detail specific to individual tasks.
-- `diary.md` — compact or simplify entries that ballooned into small steps, while
+- `ai/diary.md` — compact or simplify entries that ballooned into small steps, while
   keeping the trail complete. Nothing worth revisiting is lost, just tightened.
 
 **2. Write the close-out summary.** The agent then fills in `post-mortem.md` — the one
@@ -189,7 +190,7 @@ See [`example/`](../example) for a small, realistic work package
 (`20260814_fix-flaky-login-test`): a flaky login e2e test, taken from open to closed.
 The human seeds `development.md` and `index.md`, the agent syncs and drops a failing
 CI log into `resources/`, reproduces and fixes the flake, logs both trails, promotes
-the durable gotcha up into `prompt.md`, and finally closes the package out in
+the durable gotcha up into `ai/prompt.md`, and finally closes the package out in
 `post-mortem.md`. Notice the deliberate contrast in voice: the human's notes are terse
 scratch, the agent's entries are structured, and the post-mortem is the agent writing
 back in the human's tone.
