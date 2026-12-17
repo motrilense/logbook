@@ -1,15 +1,13 @@
-# resources/ — shared ground truth
+# resources/ — durable shared ground truth
 
 <!--
 WHAT THIS DIRECTORY IS
-- Owner:  the HUMAN places things here; it is shared equally with the agent as
-          common knowledge and ground truth for the work package.
-- Holds:  anything needed to understand the task — specs, ticket definitions,
-          diagrams, captured logs, artifacts, screenshots.
-- Two lifespans live here; it helps to keep them apart:
-    - PERMANENT   — specs, tickets, process docs: valid long after a task closes.
-    - EXPLORATORY — logs and captures useful only while a (sub)task is open;
-                    once it closes they lose their value — archive or delete them.
-- This README exists so the (otherwise empty) directory can be committed to git.
-  Delete it once the directory holds real resources, or keep it as a guide.
+- Owner:  SHARED ground truth, curated by the human. Human or agent may add files;
+          nobody rewrites existing ones.
+- Holds:  material that outlives a single task — specs, process docs, architecture
+          notes, or a prompt imported from another workspace.
+- Spendable material (logs, captures, dumps that lose value when a task closes)
+  belongs in `tasks/<dir>/context/`, not here.
+- This file exists so the (otherwise empty) directory can be committed to git.
+  Keep it as a guide.
 -->
