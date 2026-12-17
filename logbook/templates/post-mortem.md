@@ -10,6 +10,8 @@ WHAT THIS FILE IS
 - When:   filled in last, as part of the "close-out" action (see the "Closing a
           Work Package" section of SYNC.md). Do it AFTER pruning `ai/prompt.md` and
           `ai/diary.md`, so the picture is clean before you summarise it.
+- Use:    copy to the workspace root at package close-out (or into a task folder to
+          close that task), then fill it in. Do not edit the template.
 - Source: build it from both trails (`ai/diary.md`, `development.md`), the map
           (`index.md`), and `resources/`. You READ the human-owned files to gather
           the story; you do NOT modify them.

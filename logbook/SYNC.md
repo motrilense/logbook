@@ -34,7 +34,7 @@ order they usually come into play across a work package:
 | `ai/prompt.md`        | Agent       | current picture | curated, kept short    |
 | `ai/diary.md`         | Agent       | trail           | newest on top          |
 | `ai/feedback.md`      | Agent→Human | meta-channel    | drops and round-ups    |
-| `post-mortem.md`      | Agent→Human | close-out       | written when work ends |
+| `templates/`          | Shared      | dormant         | copied out when needed |
 
 The two trails (`ai/diary.md` and `development.md`) describe similar events from
 two points of view: the agent narrates for a future agent; the human jots for
@@ -49,7 +49,8 @@ themselves. They are correlated but need not match in tone or level of detail.
 ├── resources/         # SHARED: specs, notes, logs, artifacts (human-owned)
 │   └── ABOUT.md       # placeholder
 ├── development.md     # HUMAN: the trail — the human's running execution notes
-├── post-mortem.md     # AGENT→HUMAN: the close-out summary, written when work ends
+├── templates/         # DORMANT: copied out when needed
+│   └── post-mortem.md # AGENT→HUMAN: close-out summary, copied out when work ends
 └── ai/                # the agent's own space: edit freely
     ├── prompt.md      # AGENT: the current picture — read first, every session
     ├── diary.md       # AGENT: the trail — what happened, newest on top
@@ -150,13 +151,13 @@ the agent revisits its notes for a future reader that is *itself*:
 - `ai/diary.md` — compact or simplify entries that ballooned into small steps, while
   keeping the trail complete. Nothing worth revisiting is lost, just tightened.
 
-**2. Write the close-out summary.** The agent then fills in `post-mortem.md` — the one
-file it writes *for the human*. It reads the human-owned notes (`index.md`,
-`development.md`) and, where needed, `resources/`, to reconstruct how the work went;
-it does **not** modify those human files. The agent supplies the pattern-finding and
-abstraction, but writes in the human's tone (mirror `development.md`) so the human can
-skim it with a low entry barrier. `post-mortem.md`'s own header explains what each
-section should hold.
+**2. Write the close-out summary.** Copy `templates/post-mortem.md` to the workspace
+root and fill it in — the one file the agent writes *for the human*. It reads the
+human-owned notes (`index.md`, `development.md`) and, where needed, `resources/`, to
+reconstruct how the work went; it does **not** modify those human files. The agent
+supplies the pattern-finding and abstraction, but writes in the human's tone (mirror
+`development.md`) so the human can skim it with a low entry barrier. Its own header
+explains what each section should hold.
 
 The result is a helicopter view the human can read end to end to see what happened and
 why — a standard software post-mortem, kept useful rather than ceremonial.
