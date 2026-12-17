@@ -31,7 +31,7 @@ order they usually come into play across a work package:
 | `index.md`                       | Human       | links (the map)         | annotated links          |
 | `resources/`                     | Shared      | durable ground truth    | added as needed          |
 | `tasks/<dir>/index.md` + notes   | Human       | task map + trail        | top-down, as it goes     |
-| `tasks/<dir>/context/`           | Shared      | raw material, spendable | added as needed          |
+| `tasks/<dir>/context/`           | Human       | raw material, spendable | dropped in as needed     |
 | `tasks/<dir>/playground/`        | Agent       | drafts and deliverables | freely                   |
 | `ai/prompt.md`                   | Agent       | current picture         | curated, kept short      |
 | `ai/diary.md`                    | Agent       | trail                   | newest on top            |
@@ -55,13 +55,13 @@ of detail.
 │   ├── post-mortem.md       # AGENT→HUMAN: close-out summary, copied when work ends
 │   └── task/                # copied to tasks/YYYYMMDD_<slug>/ to open a task
 │       ├── index.md         # HUMAN: task map (notes + links)
-│       ├── context/ABOUT.md    # SHARED: raw material, spendable
+│       ├── context/ABOUT.md    # HUMAN: raw material, spendable
 │       └── playground/ABOUT.md # AGENT: drafts and deliverables for this task
 ├── tasks/                   # created on day 1 with the first task
 │   └── YYYYMMDD_<slug>/     # the first task describes the package
 │       ├── index.md         # HUMAN: task map
 │       ├── <notes>.md       # HUMAN: running execution notes (01-…, 02-…)
-│       ├── context/         # SHARED: raw logs and dumps for this task
+│       ├── context/         # HUMAN: raw logs and dumps for this task
 │       └── playground/      # AGENT: drafts and deliverables for this task
 └── ai/                      # the agent's own space: edit freely
     ├── prompt.md            # AGENT: the current picture — read first, every session
@@ -78,16 +78,20 @@ The date is the day the task opens, and the slug says what it is.
 
 - **The first task describes the package** (goal, scope, what is in hand, what is
   missing) and stays open while the package lives. Meetings, 1:1s, and decisions
-  that span tasks go there too. For a two-day bugfix, that first task is the whole
-  package.
+  that span tasks go there too. When a later task builds on something from the
+  first task, summarise that context in the new task or link to the note; when
+  something recorded there becomes true across the whole package, promote it into
+  `resources/` (and `ai/prompt.md`). For a two-day bugfix, that first task is the
+  whole package.
 - **Open a new task when a separate thread shows up** — a new phase, a bug in the
   middle of a feature, or a support request. Create it from the template:
   ```bash
   mkdir -p tasks/YYYYMMDD_<slug> && cp -R templates/task/. tasks/YYYYMMDD_<slug>/
   ```
   (Using `/.` copies the contents and never nests a folder inside an existing one.)
-- **Drafts belong to the task that asked for them.** The agent puts drafts in that
-  task's `playground/` and never moves them between tasks.
+- **Inside a task, `context/` and `playground/` split by owner.** The human drops
+  collected raw material into `context/`; the agent puts generated plans, scripts,
+  and drafts into `playground/` and never moves them between tasks.
 - **Keep lifespans apart.** Spendable raw material (logs, captures, dumps that lose
   value when the task closes) goes into `tasks/<dir>/context/`. Material that
   outlives a task (specs, process docs, imported prompts) goes into `resources/`.
@@ -105,8 +109,8 @@ Ask two questions: **who owns it** and **how long is it true**.
   written by the agent.
 - A link to a repo, change, or document — always with one line of what/why, never a
   bare URL → **`index.md`**, maintained by the human (and `tasks/<dir>/index.md`).
-- A spec or durable reference doc → **`resources/`**; a spendable log, dump, or
-  capture for one task → **`tasks/<dir>/context/`**.
+- A spec or durable reference doc → **`resources/`** (shared); a spendable log,
+  dump, or capture collected for one task → **`tasks/<dir>/context/`** (human).
 
 Rule of thumb: if a note only makes sense inside one investigation (timestamps,
 "then I tried X"), it belongs in a trail. If it stays true after the task closes,
@@ -114,8 +118,8 @@ it belongs in `ai/prompt.md` (agent) or `resources/` (shared material).
 
 ## How to Start
 
-This is the sync method — the ritual that hands a work package from human to agent.
-Do the steps in order.
+This is the one-time setup that initializes a new work package. Do the steps in
+order.
 
 **Human — set up the work package:**
 
@@ -130,28 +134,32 @@ Do the steps in order.
    (or spendable logs in the task's `context/`), and add annotated links to `index.md`
    and the task's `index.md`.
 
-**Handoff:**
+**Handoff (first session only):**
 
-4. **Point the agent at this file (`SYNC.md`) to sync**, then at the first task.
+4. **Point the agent at `SYNC.md` to learn the layout**, so it can initialize its own
+   files from `resources/` and the initial task.
 
-**Agent — pick up the work:**
+**Agent — initialize the package:**
 
-5. **Read the guide, the first task, and `resources/`, and start working.** With that
-   context the agent has enough to begin filling in its own files (`ai/prompt.md`,
-   `ai/diary.md`). Each file's header block explains how that file is used, so the
-   agent can move around the `logbook/` directory without further instruction.
+5. **Read this guide, `resources/`, and the initial task, then seed `ai/prompt.md` and
+   `ai/diary.md`.** Distil a task-agnostic picture of the work package into
+   `ai/prompt.md` so future sessions onboard from `ai/prompt.md` and `ai/diary.md`
+   without needing to re-read the first task (unless a later note links back to it).
 
 ## The Working Loop
 
-The first sync happens once. After it, the work package runs as a loop of short
-human–agent handovers, each side keeping its own trail inside the active task.
+Setup happens once. From then on, every new agent session syncs from `ai/prompt.md`
+and `ai/diary.md` (consulting `SYNC.md` if needed) and goes straight to the active
+task, running as a loop of short human–agent handovers.
 
 **Human — keep the trail moving:**
 
 - Record actions and status in notes inside the active task (`tasks/<dir>/`) —
   decisions taken in meetings, blockers hit, scope changes. Notes that span tasks
-  go in the first task.
-- Drop new raw material into `tasks/<dir>/context/` (or durable specs into `resources/`).
+  go in the first task: summarise or link them when another task depends on them,
+  and promote anything that transcends individual tasks into `resources/`.
+- Drop new raw material for the task into `tasks/<dir>/context/` (or durable specs
+  into `resources/`).
 - Add any new relevant links to `index.md` and the task's `index.md`.
 - Treat every document on a need-to-know basis for the agent, and redact confidential
   information before it lands. Keeping the trail takes discipline, but the information
@@ -159,14 +167,15 @@ human–agent handovers, each side keeping its own trail inside the active task.
 
 **Handoff — request the agent:**
 
-- Write the request at the bottom of a task note and point the agent at it.
+- Write the request in a task note and point the agent at it.
 
 **Agent — work the request:**
 
-- Read that note, then explore the task's `context/` and `logbook/` to build the
-  picture: context knowledge plus task definition.
-- Execute the task, put any drafts in `tasks/<dir>/playground/`, analyse the outcome,
-  and update `ai/diary.md` and/or `ai/prompt.md` accordingly.
+- Sync from `ai/prompt.md` and `ai/diary.md`, then read the task note and its
+  `context/` (plus any linked `resources/` or prior notes) to build the picture.
+- Execute the task, put any drafts in `tasks/<dir>/playground/` (only editing other
+  task files when explicitly requested), analyse the outcome, and update
+  `ai/diary.md` and/or `ai/prompt.md` accordingly.
 
 Then control returns to the human, and the loop repeats.
 
@@ -224,9 +233,9 @@ second axis to keep straight.
 
 See [`example/`](../example) for a small, realistic work package
 (`20260814_fix-flaky-login-test`): a flaky login e2e test, taken from open to closed.
-The human opens the task and seeds `index.md`, the agent syncs and drops a failing
-CI log, reproduces and fixes the flake, logs both trails, promotes the durable gotcha
-up into `ai/prompt.md`, and finally closes the package out in `post-mortem.md`. Notice
-the deliberate contrast in voice: the human's notes are terse scratch, the agent's
-entries are structured, and the post-mortem is the agent writing back in the human's
-tone.
+The human opens the task, seeds `index.md`, and drops a failing CI log into
+`context/`; the agent syncs, reproduces and fixes the flake, logs both trails,
+promotes the durable gotcha up into `ai/prompt.md`, and finally closes the package
+out in `post-mortem.md`. Notice the deliberate contrast in voice: the human's notes
+are terse scratch, the agent's entries are structured, and the post-mortem is the
+agent writing back in the human's tone.
