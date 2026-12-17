@@ -12,11 +12,12 @@ WHAT THIS FILE IS
           `ai/diary.md`, so the picture is clean before you summarise it.
 - Use:    copy to the workspace root at package close-out (or into a task folder to
           close that task), then fill it in. Do not edit the template.
-- Source: build it from both trails (`ai/diary.md`, `development.md`), the map
-          (`index.md`), and `resources/`. You READ the human-owned files to gather
-          the story; you do NOT modify them.
+- Source: build it from both trails (`ai/diary.md` and the human's task notes),
+          the map (`index.md`), and `resources/`. You READ the human-owned files to
+          gather the story; you do NOT modify them. To close a single task, read that
+          task's folder and the diary entries about it.
 - Voice:  you do the pattern-finding and abstraction, but write in the HUMAN's tone
-          — mirror the wording and register of `development.md`. The target reader
+          — mirror the wording and register of the task notes. The target reader
           is the human, so keep the entry barrier low: plain, honest, skimmable.
           Favour a short narrative over a metrics dump.
 - Note:   a post-mortem is standard practice in software projects. Keep it useful,
