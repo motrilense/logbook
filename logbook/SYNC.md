@@ -25,18 +25,18 @@ gaps). Inside it, notes split two ways at once:
 Cross those two axes and you get the full set of files. They are listed here in the
 order they usually come into play across a work package:
 
-| File / dir                       | Owner       | Kind                    | Written                  |
-|----------------------------------|-------------|-------------------------|--------------------------|
-| `SYNC.md`                        | Human/Agent | the guide               | read to get in sync      |
-| `index.md`                       | Human       | links (the map)         | annotated links          |
-| `resources/`                     | Shared      | durable ground truth    | added as needed          |
-| `tasks/<dir>/index.md` + notes   | Human       | task map + trail        | top-down, as it goes     |
-| `tasks/<dir>/context/`           | Human       | raw material, spendable | dropped in as needed     |
-| `tasks/<dir>/playground/`        | Agent       | drafts and deliverables | freely                   |
-| `ai/prompt.md`                   | Agent       | current picture         | curated, kept short      |
-| `ai/diary.md`                    | Agent       | trail                   | newest on top            |
-| `ai/feedback.md`                 | Agent→Human | meta-channel            | drops and round-ups      |
-| `templates/`                     | Shared      | dormant                 | copied out when needed   |
+| File / dir                       | Owner                 | Kind                         | Written                  |
+|----------------------------------|-----------------------|------------------------------|--------------------------|
+| `SYNC.md`                        | Human/Agent           | the guide                    | read to get in sync      |
+| `index.md`                       | Agent (human may add) | the map: focus, tasks, links | every turn               |
+| `resources/`                     | Shared                | durable ground truth         | added as needed          |
+| `tasks/<dir>/index.md` + notes   | Human                 | task map + trail             | top-down, as it goes     |
+| `tasks/<dir>/context/`           | Human                 | raw material, spendable      | dropped in as needed     |
+| `tasks/<dir>/playground/`        | Agent                 | drafts and deliverables      | freely                   |
+| `ai/prompt.md`                   | Agent                 | current picture              | curated, kept short      |
+| `ai/diary.md`                    | Agent                 | trail                        | newest on top            |
+| `ai/feedback.md`                 | Agent→Human           | meta-channel                 | drops and round-ups      |
+| `templates/`                     | Shared                | dormant                      | copied out when needed   |
 
 The two trails (`ai/diary.md` and the human's task notes under `tasks/`) describe
 similar events from two points of view: the agent narrates for a future agent; the
@@ -48,7 +48,7 @@ of detail.
 ```
 <work-package>/
 ├── SYNC.md                  # HUMAN/AGENT: the sync guide — read this to get in sync
-├── index.md                 # HUMAN: annotated links to everything relevant
+├── index.md                 # AGENT (human may add): focus, tasks, package links
 ├── resources/               # SHARED: specs, durable docs (curated by the human)
 │   └── ABOUT.md             # placeholder
 ├── templates/               # DORMANT: copied out when needed
@@ -95,6 +95,11 @@ The date is the day the task opens, and the slug says what it is.
 - **Keep lifespans apart.** Spendable raw material (logs, captures, dumps that lose
   value when the task closes) goes into `tasks/<dir>/context/`. Material that
   outlives a task (specs, process docs, imported prompts) goes into `resources/`.
+- **Closing a task.** When the human says a task is finished or dropped, the agent
+  marks it `DONE` or `WONTDO` in `index.md`, promotes anything durable into
+  `ai/prompt.md`, and moves `Active focus`. From then on the task folder is
+  archive: read, not edited. Copying `templates/post-mortem.md` into the task folder
+  is optional.
 
 ## Where and What to Write
 
@@ -108,7 +113,9 @@ Ask two questions: **who owns it** and **how long is it true**.
 - A draft, plan, script, or message for the human → **`tasks/<dir>/playground/`**,
   written by the agent.
 - A link to a repo, change, or document — always with one line of what/why, never a
-  bare URL → **`index.md`**, maintained by the human (and `tasks/<dir>/index.md`).
+  bare URL → **`tasks/<dir>/index.md`**, maintained by the human inside each task;
+  the agent rolls package-level links up into **`index.md`** (alongside
+  `Active focus` and task statuses).
 - A spec or durable reference doc → **`resources/`** (shared); a spendable log,
   dump, or capture collected for one task → **`tasks/<dir>/context/`** (human).
 
@@ -130,9 +137,9 @@ order.
    project, not the product itself — it only captures one point of view of reality. It
    is up to the person driving the work package to build that context from their
    interactions with stakeholders.
-3. **Drop reference material and prime the map.** Put durable specs in `resources/`
-   (or spendable logs in the task's `context/`), and add annotated links to `index.md`
-   and the task's `index.md`.
+3. **Drop reference material and prime the task map.** Put durable specs in
+   `resources/` (or spendable logs in the task's `context/`), and add annotated
+   links to the task's `index.md`.
 
 **Handoff (first session only):**
 
@@ -141,16 +148,17 @@ order.
 
 **Agent — initialize the package:**
 
-5. **Read this guide, `resources/`, and the initial task, then seed `ai/prompt.md` and
-   `ai/diary.md`.** Distil a task-agnostic picture of the work package into
-   `ai/prompt.md` so future sessions onboard from `ai/prompt.md` and `ai/diary.md`
-   without needing to re-read the first task (unless a later note links back to it).
+5. **Read this guide, `resources/`, and the initial task, then seed `ai/prompt.md`,
+   `ai/diary.md`, and `index.md`.** Distil a task-agnostic picture of the work package
+   into `ai/prompt.md` and populate `index.md` (`Active focus`, the initial task, and
+   any package-level links) so future sessions onboard without needing to re-read the
+   first task (unless a later note links back to it).
 
 ## The Working Loop
 
-Setup happens once. From then on, every new agent session syncs from `ai/prompt.md`
-and `ai/diary.md` (consulting `SYNC.md` if needed) and goes straight to the active
-task, running as a loop of short human–agent handovers.
+Setup happens once. From then on, every new agent session syncs from `ai/prompt.md`,
+`ai/diary.md`, and `Active focus` in `index.md` (consulting `SYNC.md` if needed) and
+goes straight to the active task, running as a loop of short human–agent handovers.
 
 **Human — keep the trail moving:**
 
@@ -160,7 +168,8 @@ task, running as a loop of short human–agent handovers.
   and promote anything that transcends individual tasks into `resources/`.
 - Drop new raw material for the task into `tasks/<dir>/context/` (or durable specs
   into `resources/`).
-- Add any new relevant links to `index.md` and the task's `index.md`.
+- Add any new relevant links to the task's `index.md` (or add a line directly to
+  `index.md` — the agent keeps it).
 - Treat every document on a need-to-know basis for the agent, and redact confidential
   information before it lands. Keeping the trail takes discipline, but the information
   passes through you either way — the work cannot progress without it.
@@ -171,11 +180,12 @@ task, running as a loop of short human–agent handovers.
 
 **Agent — work the request:**
 
-- Sync from `ai/prompt.md` and `ai/diary.md`, then read the task note and its
-  `context/` (plus any linked `resources/` or prior notes) to build the picture.
+- Sync from `ai/prompt.md`, `ai/diary.md`, and `Active focus` in `index.md`, then
+  read the task note and its `context/` (plus any linked `resources/` or prior notes)
+  to build the picture.
 - Execute the task, put any drafts in `tasks/<dir>/playground/` (only editing other
   task files when explicitly requested), analyse the outcome, and update
-  `ai/diary.md` and/or `ai/prompt.md` accordingly.
+  `ai/diary.md`, `index.md`, and/or `ai/prompt.md` accordingly.
 
 Then control returns to the human, and the loop repeats.
 
@@ -194,10 +204,10 @@ the agent revisits its notes for a future reader that is *itself*:
   keeping the trail complete. Nothing worth revisiting is lost, just tightened.
 
 **2. Write the close-out summary.** Copy `templates/post-mortem.md` to the workspace
-root and fill it in — the one file the agent writes *for the human*. It reads the
-human-owned notes (`index.md` and the task notes under `tasks/`) and, where needed,
-`resources/` and `tasks/*/context/`, to reconstruct how the work went; it does **not**
-modify those human files. The agent supplies the pattern-finding and abstraction, but
+root and fill it in — the one file the agent writes *for the human*. It reads
+`index.md`, the human-owned task notes and task `index.md` files under `tasks/`, and
+where needed `resources/` and `tasks/*/context/`, to reconstruct how the work went;
+it does **not** modify those human files. The agent supplies the pattern-finding and abstraction, but
 writes in the human's tone (mirror the task notes) so the human can skim it with a low
 entry barrier. Its own header explains what each section should hold.
 
@@ -233,8 +243,8 @@ second axis to keep straight.
 
 See [`example/`](../example) for a small, realistic work package
 (`20260814_fix-flaky-login-test`): a flaky login e2e test, taken from open to closed.
-The human opens the task, seeds `index.md`, and drops a failing CI log into
-`context/`; the agent syncs, reproduces and fixes the flake, logs both trails,
+The human opens the task, seeds its `index.md`, and drops a failing CI log into
+`context/`; the agent syncs, updates the root `index.md`, reproduces and fixes the flake, logs both trails,
 promotes the durable gotcha up into `ai/prompt.md`, and finally closes the package
 out in `post-mortem.md`. Notice the deliberate contrast in voice: the human's notes
 are terse scratch, the agent's entries are structured, and the post-mortem is the

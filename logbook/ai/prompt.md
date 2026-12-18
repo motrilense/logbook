@@ -4,7 +4,9 @@
 WHAT THIS FILE IS
 - Owner:  the AGENT. Written by the agent, for the agent: you write and curate
           this file; the human rarely touches it.
-- Purpose: the "current picture" — durable, curated, and TASK-AGNOSTIC.
+- Purpose: the "current picture" — durable, curated, and TASK-AGNOSTIC. Mutable
+           task state (what is in flight right now) lives in `../index.md`
+           (`Active focus`), not here.
 - Read:   FIRST, at the start of every session, to get back in sync with the
           work package before doing anything else.
 - Filter: before adding anything ask "would this still be true and useful on an
@@ -25,9 +27,6 @@ WHAT THIS FILE IS
 
 ## Conventions & commands
 <!-- Commands that actually work; conventions worth not re-deriving each time. -->
-
-## Current focus
-<!-- What is in flight right now. Point at the live trail in diary.md for detail. -->
 
 ## Gotchas
 <!-- Recurring failure modes and the fix for each. One line apiece. -->
