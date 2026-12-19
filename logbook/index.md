@@ -11,9 +11,10 @@ WHAT THIS FILE IS
 - Rule:    never a bare URL. Every link = URL + one line of what/why.
 -->
 
-Active focus: none yet — open the first task (see "Tasks" in SYNC.md)
+Active focus: tasks/project/ — describe the package to get started
 
 ## Tasks
+- [project](tasks/project/index.md) — ONGOING — package overview and cross-task notes
 <!-- - [YYYYMMDD_slug](tasks/YYYYMMDD_slug/index.md) — ONGOING — one line: what it is -->
 
 ## Repositories

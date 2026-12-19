@@ -27,7 +27,8 @@ order they usually come into play across a work package:
 
 | File / dir                       | Owner                 | Kind                         | Written                  |
 |----------------------------------|-----------------------|------------------------------|--------------------------|
-| `SYNC.md`                        | Human/Agent           | the guide                    | read to get in sync      |
+| `SYNC.md`                        | Human/Agent           | the guide                    | reference / setup        |
+| `AGENTS.md`                      | Agent                 | entry point (bootloader)     | read / auto-loaded first |
 | `index.md`                       | Agent (human may add) | the map: focus, tasks, links | every turn               |
 | `resources/`                     | Shared                | durable ground truth         | added as needed          |
 | `tasks/<dir>/index.md` + notes   | Human                 | task map + trail             | top-down, as it goes     |
@@ -48,7 +49,8 @@ of detail.
 
 ```
 <work-package>/
-├── SYNC.md                  # HUMAN/AGENT: the sync guide — read this to get in sync
+├── SYNC.md                  # HUMAN/AGENT: the sync guide — full reference
+├── AGENTS.md                # AGENT: single entry point (auto-loaded by harnesses)
 ├── .gitignore               # RAIL: keeps confidential/ and restricted/ out of git
 ├── .ignore                  # RAIL: hides restricted/ from content search
 ├── index.md                 # AGENT (human may add): focus, tasks, package links
@@ -60,8 +62,9 @@ of detail.
 │       ├── index.md         # HUMAN: task map (notes + links)
 │       ├── context/ABOUT.md    # HUMAN: raw material, spendable
 │       └── playground/ABOUT.md # AGENT: drafts and deliverables for this task
-├── tasks/                   # created on day 1 with the first task
-│   └── YYYYMMDD_<slug>/     # the first task describes the package
+├── tasks/                   # one folder per task; project/ ships ready on day 1
+│   ├── YYYYMMDD_<slug>/     # dated tasks (copied from templates/task/ when opened)
+│   └── project/             # the package task (goal, scope, cross-task notes)
 │       ├── index.md         # HUMAN: task map
 │       ├── <notes>.md       # HUMAN: running execution notes (01-…, 02-…)
 │       ├── context/         # HUMAN: raw logs and dumps for this task
@@ -74,20 +77,21 @@ confidential/                # local-only, gitignored; agent may read (see "Priv
 restricted/                  # local-only, gitignored; agent must not open (see "Privacy")
 ```
 
-Copy the contents of `logbook/` and open the first task (see "Tasks" below).
+Copy the contents of `logbook/` and start in `tasks/project/` (see "Tasks" below).
 
 ## Tasks
 
-Everything in a work package happens inside a task under `tasks/YYYYMMDD_<slug>/`.
-The date is the day the task opens, and the slug says what it is.
+Everything in a work package happens inside a task under `tasks/`. Dated tasks use
+`YYYYMMDD_<slug>/` (the date the task opens, and a slug saying what it is).
 
-- **The first task describes the package** (goal, scope, what is in hand, what is
-  missing) and stays open while the package lives. Meetings, 1:1s, and decisions
-  that span tasks go there too. When a later task builds on something from the
-  first task, summarise that context in the new task or link to the note; when
-  something recorded there becomes true across the whole package, promote it into
-  `resources/` (and `ai/prompt.md`). For a two-day bugfix, that first task is the
-  whole package.
+- **`tasks/project/` ships ready and describes the package** (goal, scope, what is in
+  hand, what is missing). It stays open while the package lives; meetings, 1:1s, and
+  decisions that span tasks go there too. Because dated tasks start with digits, they
+  sort above `project/`, keeping the active work at the top and `project/` as the
+  anchor at the bottom. When a later task builds on something from `tasks/project/`,
+  summarise that context in the new task or link to the note; when something recorded
+  there becomes true across the whole package, promote it into `resources/` (and
+  `ai/prompt.md`). For a two-day bugfix, `tasks/project/` is the whole package.
 - **Open a new task when a separate thread shows up** — a new phase, a bug in the
   middle of a feature, or a support request. Create it from the template:
   ```bash
@@ -136,40 +140,46 @@ order.
 **Human — set up the work package:**
 
 1. **Read this guide.** It is written for human and agent alike.
-2. **Open the first task and describe the package.** Copy `templates/task/` into
-   `tasks/YYYYMMDD_<slug>/` and write what the work aims to achieve, what is already
-   in hand, and what is still needed. Remember that code is a means to fulfil a
-   project, not the product itself — it only captures one point of view of reality. It
-   is up to the person driving the work package to build that context from their
-   interactions with stakeholders.
+2. **Describe the package in `tasks/project/`.** Add a note there describing what the
+   work aims to achieve, what is already in hand, and what is still needed. Remember
+   that code is a means to fulfil a project, not the product itself — it only captures
+   one point of view of reality. It is up to the person driving the work package to
+   build that context from their interactions with stakeholders.
 3. **Drop reference material and prime the task map.** Put durable specs in
-   `resources/` (or spendable logs in the task's `context/`), and add annotated
-   links to the task's `index.md`.
+   `resources/` (or spendable logs in `tasks/project/context/`), and add annotated
+   links to `tasks/project/index.md`.
 
-**Handoff (first session only):**
+**Handoff (same entry point on Day 1 and every session after):**
 
-4. **Point the agent at `SYNC.md` to learn the layout**, so it can initialize its own
-   files from `resources/` and the initial task.
+4. **Open your agent inside the logbook folder** (`AGENTS.md` loads on its own) or
+   start any new thread with the same line:
+   ```text
+   Sync by reading @logbook/AGENTS.md
+   ```
+   (Add `Task: @logbook/tasks/<dir>/` or a specific note when you already have a task
+   ready.)
 
-**Agent — initialize the package:**
+**Agent — initialize the package (first session only):**
 
-5. **Read this guide, `resources/`, and the initial task, then seed `ai/prompt.md`,
-   `ai/diary.md`, and `index.md`.** Distil a task-agnostic picture of the work package
-   into `ai/prompt.md` and populate `index.md` (`Active focus`, the initial task, and
-   any package-level links) so future sessions onboard without needing to re-read the
-   first task (unless a later note links back to it).
+5. When `ai/prompt.md` is still the empty template, `AGENTS.md` sends the agent here,
+   to `resources/`, and to `tasks/project/` so it can distil a task-agnostic picture
+   into `ai/prompt.md` and seed `index.md` (`Active focus`, `tasks/project/`, and
+   package-level links). Future sessions onboard from `ai/prompt.md` and `index.md`
+   without re-reading `tasks/project/`.
 
 ## The Working Loop
 
-Setup happens once. From then on, every new agent session syncs from `ai/prompt.md`,
-`ai/diary.md`, and `Active focus` in `index.md` (consulting `SYNC.md` if needed) and
-goes straight to the active task, running as a loop of short human–agent handovers.
+Setup happens once. From then on, every new agent thread uses the same `AGENTS.md`
+entry point: sync with the project (`ai/prompt.md` + `index.md`), reply with a brief
+orientation check-in, then go straight to the given or active task. `ai/diary.md` is
+consulted only when resuming prior work on that task or checking past decisions —
+skipping it on a brand-new task keeps context clean.
 
 **Human — keep the trail moving:**
 
 - Record actions and status in notes inside the active task (`tasks/<dir>/`) —
   decisions taken in meetings, blockers hit, scope changes. Notes that span tasks
-  go in the first task: summarise or link them when another task depends on them,
+  go in `tasks/project/`: summarise or link them when another task depends on them,
   and promote anything that transcends individual tasks into `resources/`.
 - Drop new raw material for the task into `tasks/<dir>/context/` (or durable specs
   into `resources/`).
@@ -181,13 +191,14 @@ goes straight to the active task, running as a loop of short human–agent hando
 
 **Handoff — request the agent:**
 
-- Write the request in a task note and point the agent at it.
+- Write the request in a task note and point the agent at the task folder or note.
 
 **Agent — work the request:**
 
-- Sync from `ai/prompt.md`, `ai/diary.md`, and `Active focus` in `index.md`, then
-  read the task note and its `context/` (plus any linked `resources/` or prior notes)
-  to build the picture.
+- After syncing from `ai/prompt.md` and `index.md` (and printing the brief `synced:`
+  check-in), read the given task note and its `context/` (plus any linked `resources/`
+  or prior notes). Check `ai/diary.md` only if resuming prior work or verifying a past
+  decision/dead-end.
 - Execute the task, put any drafts in `tasks/<dir>/playground/` (only editing other
   task files when explicitly requested), analyse the outcome, and update
   `ai/diary.md`, `index.md`, and/or `ai/prompt.md` accordingly.
