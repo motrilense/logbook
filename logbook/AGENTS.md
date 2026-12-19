@@ -6,7 +6,7 @@ sessions. This file is the entry point; the full guide is `SYNC.md`.
 ## 1. Sync with the project (every new session)
 1. Read `ai/prompt.md` and `index.md` to learn what the project is and its main
    areas. (If `ai/prompt.md` is still the empty template, read `SYNC.md`,
-   `resources/`, and the initial task in `tasks/` to seed `ai/prompt.md` and `index.md`.)
+   `resources/`, and `tasks/project/` to seed `ai/prompt.md` and `index.md`.)
 2. Reply with a brief `synced:` check-in (2–3 lines in your own words: what this
    project is and its main areas/repos), so the human sees you are oriented.
 3. If a task was given, go straight into step 2 below; otherwise wait for direction.
