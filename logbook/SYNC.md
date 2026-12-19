@@ -37,6 +37,7 @@ order they usually come into play across a work package:
 | `ai/diary.md`                    | Agent                 | trail                        | newest on top            |
 | `ai/feedback.md`                 | Agent→Human           | meta-channel                 | drops and round-ups      |
 | `templates/`                     | Shared                | dormant                      | copied out when needed   |
+| `confidential/`, `restricted/`   | Human                 | privacy rails                | local only               |
 
 The two trails (`ai/diary.md` and the human's task notes under `tasks/`) describe
 similar events from two points of view: the agent narrates for a future agent; the
@@ -48,6 +49,8 @@ of detail.
 ```
 <work-package>/
 ├── SYNC.md                  # HUMAN/AGENT: the sync guide — read this to get in sync
+├── .gitignore               # RAIL: keeps confidential/ and restricted/ out of git
+├── .ignore                  # RAIL: hides restricted/ from content search
 ├── index.md                 # AGENT (human may add): focus, tasks, package links
 ├── resources/               # SHARED: specs, durable docs (curated by the human)
 │   └── ABOUT.md             # placeholder
@@ -67,6 +70,8 @@ of detail.
     ├── prompt.md            # AGENT: the current picture — read first, every session
     ├── diary.md             # AGENT: the trail — what happened, newest on top
     └── feedback.md          # AGENT: notes about how we work — drops and round-ups
+confidential/                # local-only, gitignored; agent may read (see "Privacy")
+restricted/                  # local-only, gitignored; agent must not open (see "Privacy")
 ```
 
 Copy the contents of `logbook/` and open the first task (see "Tasks" below).
@@ -170,9 +175,9 @@ goes straight to the active task, running as a loop of short human–agent hando
   into `resources/`).
 - Add any new relevant links to the task's `index.md` (or add a line directly to
   `index.md` — the agent keeps it).
-- Treat every document on a need-to-know basis for the agent, and redact confidential
-  information before it lands. Keeping the trail takes discipline, but the information
-  passes through you either way — the work cannot progress without it.
+- Keep sensitive or private material in `confidential/` or `restricted/` rather than
+  normal notes (see **Privacy** below). Keeping the trail takes discipline, but the
+  information passes through you either way — the work cannot progress without it.
 
 **Handoff — request the agent:**
 
@@ -213,6 +218,27 @@ entry barrier. Its own header explains what each section should hold.
 
 The result is a helicopter view the human can read end to end to see what happened and
 why — a standard software post-mortem, kept useful rather than ceremonial.
+
+## Privacy
+
+Instead of relying on manual redaction under pressure, `logbook` ships `.gitignore` and
+`.ignore` rules for two local-only folders (create them only when you need them):
+
+| Where | Committed | Agent | What goes there |
+|---|---|---|---|
+| everything else | yes, if the workspace is in git | reads and writes per ownership | anything you would be fine pushing |
+| `confidential/` | no | may read | internal names or IPs, unredacted logs, unreleased specs, client data |
+| `restricted/` | no | must not open, list or search | personal notes, or material that could bias the agent (e.g. a reference solution, evaluation rubric, unpublished results, or opinions you don't want steering it) |
+
+Three rules:
+1. Never copy a literal value out of `confidential/` into another file. Write a pointer
+   instead: `<see confidential/FILE>`.
+2. Neither folder is a sandbox. `confidential/` is readable by the agent by design (so
+   its contents may be sent to a model provider). `.gitignore` only stops git, and
+   `.ignore` only hides `restricted/` from content search — some tools still list its
+   file names, and a shell command can read it. **Keys, tokens and passwords do not go
+   in the workspace at all.**
+3. If you are not sure, it goes in `confidential/`.
 
 ## Vocabulary
 
