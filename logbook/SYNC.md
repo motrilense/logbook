@@ -227,15 +227,17 @@ Instead of relying on manual redaction under pressure, `logbook` ships `.gitigno
 | Where | Committed | Agent | What goes there |
 |---|---|---|---|
 | everything else | yes, if the workspace is in git | reads and writes per ownership | anything you would be fine pushing |
-| `confidential/` | no | may read | internal hostnames, IPs, lab topology, unredacted logs |
-| `restricted/` | no | must not open, list or search | private notes, and material that would bias the agent: a reference solution, an evaluation rubric, an opinion you don't want to steer it |
+| `confidential/` | no | may read | internal names or IPs, unredacted logs, unreleased specs, client data |
+| `restricted/` | no | must not open, list or search | personal notes, or material that could bias the agent (e.g. a reference solution, evaluation rubric, unpublished results, or opinions you don't want steering it) |
 
 Three rules:
 1. Never copy a literal value out of `confidential/` into another file. Write a pointer
-   instead: `<see confidential/hosts.md>`.
-2. `restricted/` is a convention, not a sandbox. `.ignore` hides it from content search;
-   some tools still list its file names, and a shell command can read it. **Keys, tokens
-   and passwords do not go in the workspace at all.**
+   instead: `<see confidential/FILE>`.
+2. Neither folder is a sandbox. `confidential/` is readable by the agent by design (so
+   its contents may be sent to a model provider). `.gitignore` only stops git, and
+   `.ignore` only hides `restricted/` from content search — some tools still list its
+   file names, and a shell command can read it. **Keys, tokens and passwords do not go
+   in the workspace at all.**
 3. If you are not sure, it goes in `confidential/`.
 
 ## Vocabulary
