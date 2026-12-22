@@ -8,5 +8,5 @@ WHAT THIS DIRECTORY IS
 - Stays:  drafts belong to the task that asked for them and are never moved to
           another task. When the task closes this folder is archive. If something
           here is worth keeping for future work, promote the durable part into
-          ai/prompt.md and point to this file from there.
+          ai/prompt.md and link this file from ../../../index.md.
 -->

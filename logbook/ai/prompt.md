@@ -23,20 +23,19 @@ WHAT THIS FILE IS
 > One line: what this work package is.
 
 ## Zone 1 — Local: this workspace only
-<!-- Paths, repos, local setup and conventions of THIS workspace. Not portable. -->
+<!-- Setup, conventions, and commands of THIS workspace. Not portable.
+     Repos, local checkout paths, and links live in `../index.md`, not here. -->
 
 ### What this is
-### Map — where things live
-<!-- Include pointers to longer analyses that stay in a task's playground/. -->
-### Local commands
-<!-- Commands tied to this machine or checkout: cd paths, local build/test runs. -->
+### Local setup & commands
+<!-- Commands tied to this machine or checkout: local build/test invocations, setup. -->
 
 ## Zone 2 — Portable: how the systems work
 <!-- Knowledge about the systems themselves, true outside this workspace: another
      workspace should be able to copy this zone as reference without inheriting our
      rules. No local paths, no hostnames or IPs, no workflow instructions.
      One-line entries; anything longer stays in a playground/ file, linked from
-     Zone 1's Map. -->
+     `../index.md`. -->
 
 ### Mental model
 ### Proven commands
