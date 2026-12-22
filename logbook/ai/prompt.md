@@ -13,20 +13,31 @@ WHAT THIS FILE IS
           unrelated future task in this same work package?" If no, it is a diary
           entry, not a line here. Keep this file short — an overgrown prompt.md
           is worse than a short one.
+- Zones:  keep local workspace paths/commands (Zone 1) separate from portable
+          knowledge about the target systems (Zone 2), so Zone 2 can be copied
+          into another workspace as reference without leaking our local rules.
 - Name:   "prompt" is historical — this began as a reusable prompt for the agent.
           Treat it as the onboarding briefing, not an LLM instruction file.
 -->
 
 > One line: what this work package is.
 
-## What this is
-<!-- The goal of the work package. What it touches. Why it exists. -->
+## Zone 1 — Local: this workspace only
+<!-- Setup, conventions, and commands of THIS workspace. Not portable.
+     Repos, local checkout paths, and links live in `../index.md`, not here. -->
 
-## Map — where things live
-<!-- Repos, folders, key files. Annotate each entry: path + one line of what/why. -->
+### What this is
+### Local setup & commands
+<!-- Commands tied to this machine or checkout: local build/test invocations, setup. -->
 
-## Conventions & commands
-<!-- Commands that actually work; conventions worth not re-deriving each time. -->
+## Zone 2 — Portable: how the systems work
+<!-- Knowledge about the systems themselves, true outside this workspace: another
+     workspace should be able to copy this zone as reference without inheriting our
+     rules. No local paths, no hostnames or IPs, no workflow instructions.
+     One-line entries; anything longer stays in a playground/ file, linked from
+     `../index.md`. -->
 
-## Gotchas
-<!-- Recurring failure modes and the fix for each. One line apiece. -->
+### Mental model
+### Proven commands
+<!-- Commands that work anywhere and took effort to find. Keep them. -->
+### Gotchas

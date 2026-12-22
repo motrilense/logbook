@@ -34,7 +34,7 @@ order they usually come into play across a work package:
 | `tasks/<dir>/index.md` + notes   | Human                 | task map + trail             | top-down, as it goes     |
 | `tasks/<dir>/context/`           | Human                 | raw material, spendable      | dropped in as needed     |
 | `tasks/<dir>/playground/`        | Agent                 | drafts and deliverables      | freely                   |
-| `ai/prompt.md`                   | Agent                 | current picture              | curated, kept short      |
+| `ai/prompt.md`                   | Agent                 | current picture, two zones   | curated, kept short      |
 | `ai/diary.md`                    | Agent                 | trail                        | newest on top            |
 | `ai/feedback.md`                 | Agent→Human           | meta-channel                 | drops and round-ups      |
 | `templates/`                     | Shared                | dormant                      | copied out when needed   |
@@ -70,7 +70,7 @@ of detail.
 │       ├── context/         # HUMAN: raw logs and dumps for this task
 │       └── playground/      # AGENT: drafts and deliverables for this task
 └── ai/                      # the agent's own space: edit freely
-    ├── prompt.md            # AGENT: the current picture — read first, every session
+    ├── prompt.md            # AGENT: current picture, two zones (local / portable)
     ├── diary.md             # AGENT: the trail — what happened, newest on top
     └── feedback.md          # AGENT: notes about how we work — drops and round-ups
 confidential/                # local-only, gitignored; agent may read (see "Privacy")
@@ -114,17 +114,18 @@ Everything in a work package happens inside a task under `tasks/`. Dated tasks u
 
 Ask two questions: **who owns it** and **how long is it true**.
 
-- A durable fact the agent needs to start cold (architecture, where things live,
-  a command that works, a recurring gotcha) → **`ai/prompt.md`**, written by the agent.
+- A durable fact the agent needs to start cold (architecture, a command that works,
+  a recurring gotcha) → **`ai/prompt.md`**, written by the agent.
 - Something that just happened (a step taken, a result, a dead-end) that is worth
   keeping track of → **`ai/diary.md`** for the agent, **a note inside the active
   task** for the human.
 - A draft, plan, script, or message for the human → **`tasks/<dir>/playground/`**,
   written by the agent.
-- A link to a repo, change, or document — always with one line of what/why, never a
-  bare URL → **`tasks/<dir>/index.md`**, maintained by the human inside each task;
-  the agent rolls package-level links up into **`index.md`** (alongside
-  `Active focus` and task statuses).
+- Where things live — a link to a repo (with its local path), a PR, a doc, or a
+  notable file — always with one line of what/why, never a bare URL →
+  **`tasks/<dir>/index.md`**, maintained by the human inside each task; the agent
+  rolls package-level pointers up into **`index.md`** (alongside `Active focus` and
+  task statuses).
 - A spec or durable reference doc → **`resources/`** (shared); a spendable log,
   dump, or capture collected for one task → **`tasks/<dir>/context/`** (human).
 
