@@ -77,7 +77,9 @@ confidential/                # local-only, gitignored; agent may read (see "Priv
 restricted/                  # local-only, gitignored; agent must not open (see "Privacy")
 ```
 
-Copy the contents of `logbook/` and start in `tasks/project/` (see "Tasks" below).
+Copy the contents of `logbook/` into your project and start in `tasks/project/` (see
+"Tasks" below). Do not `git clone` this repository inside your project — copy only the
+contents of `logbook/`.
 
 ## Tasks
 
@@ -182,8 +184,10 @@ skipping it on a brand-new task keeps context clean.
   decisions taken in meetings, blockers hit, scope changes. Notes that span tasks
   go in `tasks/project/`: summarise or link them when another task depends on them,
   and promote anything that transcends individual tasks into `resources/`.
-- Drop new raw material for the task into `tasks/<dir>/context/` (or durable specs
-  into `resources/`).
+- Drop raw material for the task into `tasks/<dir>/context/` (or durable specs into
+  `resources/`). Terminal output, JSON, or CI logs longer than ~30 lines belong in
+  `context/` with a one-line annotated link in the note — don't bury two lines of
+  intent inside a huge paste.
 - Add any new relevant links to the task's `index.md` (or add a line directly to
   `index.md` — the agent keeps it).
 - Keep sensitive or private material in `confidential/` or `restricted/` rather than
@@ -192,7 +196,13 @@ skipping it on a brand-new task keeps context clean.
 
 **Handoff — request the agent:**
 
-- Write the request in a task note and point the agent at the task folder or note.
+- Inside a task note, separate a new request with a `---` divider or mark it with a
+  `> [task for agent]` callout, and point the agent at the task folder or note (if
+  you don't name a specific block, the agent takes the last unanswered one in the
+  active task).
+- For a quick question inline in a note, write `Q: <question>` — that counts as an
+  explicit request for the agent to add a 1–3 line `A:` right below it, pointing to
+  `ai/diary.md` for detail.
 
 **Agent — work the request:**
 
@@ -279,11 +289,11 @@ second axis to keep straight.
 
 ## Worked Example
 
-See [`example/`](../example) for a small, realistic work package
-(`20260814_fix-flaky-login-test`): a flaky login e2e test, taken from open to closed.
-The human opens the task, seeds its `index.md`, and drops a failing CI log into
-`context/`; the agent syncs, updates the root `index.md`, reproduces and fixes the flake, logs both trails,
-promotes the durable gotcha up into `ai/prompt.md`, and finally closes the package
-out in `post-mortem.md`. Notice the deliberate contrast in voice: the human's notes
-are terse scratch, the agent's entries are structured, and the post-mortem is the
-agent writing back in the human's tone.
+See [`example/`](../example) for a small, single-task work package (fixing a flaky
+login e2e test, taken from open to closed). The human describes the issue in
+`tasks/project/`, seeds its `index.md`, and drops a failing CI log into `context/`;
+the agent syncs, updates the root `index.md`, plans the fix in `playground/`, fixes
+the flake, logs both trails, promotes the durable gotcha into `ai/prompt.md`, and
+closes the package out in `post-mortem.md`. Notice the contrast in voice: the human's
+notes are terse scratch, the agent's entries are structured, and the post-mortem is
+the agent writing back in the human's tone.
