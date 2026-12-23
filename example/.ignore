@@ -1,0 +1,5 @@
+# Search rails — see "Privacy" in SYNC.md.
+# .gitignore already hides confidential/ from ripgrep; re-include it so the agent can
+# search it. restricted/ stays hidden from content search.
+!confidential/
+restricted/

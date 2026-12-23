@@ -10,11 +10,12 @@ WHAT THIS FILE IS
 - When:   filled in last, as part of the "close-out" action (see the "Closing a
           Work Package" section of SYNC.md). Do it AFTER pruning `prompt.md` and
           `diary.md`, so the picture is clean before you summarise it.
-- Source: build it from both trails (`diary.md`, `development.md`), the map
-          (`index.md`), and `resources/`. You READ the human-owned files to gather
-          the story; you do NOT modify them.
+- Source: build it from both trails (`ai/diary.md` and the human's task notes),
+          the map (`index.md`), and `resources/`. You READ the human-owned files to
+          gather the story; you do NOT modify them. To close a single task, read that
+          task's folder and the diary entries about it.
 - Voice:  you do the pattern-finding and abstraction, but write in the HUMAN's tone
-          — mirror the wording and register of `development.md`. The target reader
+          — mirror the wording and register of the task notes. The target reader
           is the human, so keep the entry barrier low: plain, honest, skimmable.
           Favour a short narrative over a metrics dump.
 - Note:   a post-mortem is standard practice in software projects. Keep it useful,
@@ -36,7 +37,7 @@ only — no changes to how login actually works.
 
 ## Timeline
 - **2026-08-14** — flagged the flake, handed it over, dropped the failing CI log in
-  `resources/`.
+  `tasks/project/context/`.
 - **2026-08-15** — diagnosed as a redirect timing race in the test; agreed to replace
   the sleep.
 - **2026-08-15** — fix merged (PR #212), CI reran 20x green, release tagged, package
@@ -69,5 +70,6 @@ only — no changes to how login actually works.
   started; tracked in `index.md`.
 
 ## References
-- `resources/ci-failure-4213.log` — the failing run that pinned the cause.
+- `tasks/project/context/ci-failure-4213.log` — the failing run that pinned the cause.
+- `tasks/project/playground/fix-plan.md` — the short plan used for the fix.
 - PR #212 and tickets FLAKE-88 / FLAKE-91 — see `index.md` for links.
