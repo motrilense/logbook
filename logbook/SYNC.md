@@ -289,10 +289,11 @@ second axis to keep straight.
 
 ## Worked Example
 
-See [`example/`](../example) for a small, single-task work package (fixing a flaky
-login e2e test, taken from open to closed). The human describes the issue in
-`tasks/project/`, seeds its `index.md`, and drops a failing CI log into `context/`;
-the agent syncs, updates the root `index.md`, plans the fix in `playground/`, fixes
+See [`example/`](https://github.com/motrilense/logbook/tree/main/example) in the
+framework repository (not copied into workspaces) for a small, single-task work
+package (fixing a flaky login e2e test, taken from open to closed). The human describes
+the issue in `tasks/project/`, seeds its `index.md`, and drops a failing CI log into
+`context/`; the agent syncs, updates the root `index.md`, plans the fix in `playground/`, fixes
 the flake, logs both trails, promotes the durable gotcha into `ai/prompt.md`, and
 closes the package out in `post-mortem.md`. Notice the contrast in voice: the human's
 notes are terse scratch, the agent's entries are structured, and the post-mortem is
